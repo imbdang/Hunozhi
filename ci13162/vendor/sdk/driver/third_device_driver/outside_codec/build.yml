@@ -1,0 +1,8 @@
+# directory name
+Name: "outside_codec"
+
+Src:
+    - es8388.c
+
+Inc:
+    - es8388.h

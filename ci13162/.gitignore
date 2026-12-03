@@ -1,0 +1,8 @@
+# Build output (vendor/project_file/build.sh)
+vendor/project_file/build/
+vendor/firmware/user_code/
+
+# Packed firmware images (vendor/tools/pack_firmware.py)
+vendor/firmware/*.bin
+
+__pycache__/

@@ -1,0 +1,5 @@
+llm/ollama/
+llm/models/
+llm/ollama.log
+recordings/
+__pycache__/

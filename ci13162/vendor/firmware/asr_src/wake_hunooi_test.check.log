@@ -1,0 +1,110 @@
+2026-12-02 09:19:16.690641
+当前分词格式检查日志中有ERROR时，请确认并修改后再试
+when there are "ERROR" in the current check log,
+please confirm and make corrections before trying again
+1. 分词检查
+1. word segmentation check
+
+
+2. 一个输入有多个输出的词
+2. one word segmentation with multiple outputs for a single input
+
+3. 命令词错用为垃圾词
+3. a command word is misused as a junk word
+
+4. 没有结束节点的词
+4. a word without an end node
+
+5. 回溯分词得到的所有命令词
+以#为垃圾词，以%为没结束的词，其他为命令词
+第一列为输入，第二列为输出
+5. backtrack all command words obtained from word segmentation.
+use '#' as junk word, '%' as without end node word, and others as command word.
+the first column is input, the second column is output.
+HÂY-HU-NÔ HÂY-HU-NÔ 1	2	3	1000 1	2@HÂY=>HÂY	3@HU=>HU	1000@NÔ=>NÔ
+HÂY-HU-NÔ-NÍCH HÂY-HU-NÔ-NÍCH 1	2	3	4	1000 1	2@HÂY=>HÂY	3@HU=>HU	4@NÔ=>NÔ	1000@NÍCH=>NÍCH
+XIN-CHÀO-HU-NÔ XIN-CHÀO-HU-NÔ 1	5	6	7	1000 1	5@XIN=>XIN	6@CHÀO=>CHÀO	7@HU=>HU	1000@NÔ=>NÔ
+XIN-CHÀO-HU-NÔ-NÍCH XIN-CHÀO-HU-NÔ-NÍCH 1	5	6	7	8	1000 1	5@XIN=>XIN	6@CHÀO=>CHÀO	7@HU=>HU	8@NÔ=>NÔ	1000@NÍCH=>NÍCH
+HU-NÔ-ƠI HU-NÔ-ƠI 1	9	10	1000 1	9@HU=>HU	10@NÔ=>NÔ	1000@ƠI=>ƠI
+HU-NÔ-ÔI HU-NÔ-ÔI 1	9	10	1000 1	9@HU=>HU	10@NÔ=>NÔ	1000@ÔI=>ÔI
+HU-NÔ-I HU-NÔ-I 1	9	10	1000 1	9@HU=>HU	10@NÔ=>NÔ	1000@I=>I
+HU-NÔ-NÍCH-ƠI HU-NÔ-NÍCH-ƠI 1	9	10	11	1000 1	9@HU=>HU	10@NÔ=>NÔ	11@NÍCH=>NÍCH	1000@ƠI=>ƠI
+HU-NÔI HU-NÔI 1	9	1000 1	9@HU=>HU	1000@NÔI=>NÔI
+HU-NƠI HU-NƠI 1	9	1000 1	9@HU=>HU	1000@NƠI=>NƠI
+HU-NUÔI HU-NUÔI 1	9	1000 1	9@HU=>HU	1000@NUÔI=>NUÔI
+U-NÔ-ƠI U-NÔ-ƠI 1	9	10	1000 1	9@U=>U	10@NÔ=>NÔ	1000@ƠI=>ƠI
+U-NÔ-ÔI U-NÔ-ÔI 1	9	10	1000 1	9@U=>U	10@NÔ=>NÔ	1000@ÔI=>ÔI
+U-NÔ-I U-NÔ-I 1	9	10	1000 1	9@U=>U	10@NÔ=>NÔ	1000@I=>I
+U-NÔ-NÍCH-ƠI U-NÔ-NÍCH-ƠI 1	9	10	11	1000 1	9@U=>U	10@NÔ=>NÔ	11@NÍCH=>NÍCH	1000@ƠI=>ƠI
+U-NÔI U-NÔI 1	9	1000 1	9@U=>U	1000@NÔI=>NÔI
+U-NƠI U-NƠI 1	9	1000 1	9@U=>U	1000@NƠI=>NƠI
+U-NUÔI U-NUÔI 1	9	1000 1	9@U=>U	1000@NUÔI=>NUÔI
+KÍCH KÍCH# 1	2000 1	2000@KÍCH=>KÍCH
+NGỮ NGỮ# 1	2000 1	2000@NGỮ=>NGỮ
+BẬT BẬT# 1	2000 1	2000@BẬT=>BẬT
+QUẠT QUẠT# 1	2000 1	2000@QUẠT=>QUẠT
+ĐÈN ĐÈN# 1	2000 1	2000@ĐÈN=>ĐÈN
+TẮT TẮT# 1	2000 1	2000@TẮT=>TẮT
+KÍCH-HOẠT KÍCH-HOẠT# 1	12	2000 1	12@KÍCH=>KÍCH	2000@HOẠT=>HOẠT
+KÍCH-HOẠT-NGỮ-CẢNH KÍCH-HOẠT-NGỮ-CẢNH# 1	12	13	14	2000 1	12@KÍCH=>KÍCH	13@HOẠT=>HOẠT	14@NGỮ=>NGỮ	2000@CẢNH=>CẢNH
+TIẾP-KHÁCH TIẾP-KHÁCH# 1	15	2000 1	15@TIẾP=>TIẾP	2000@KHÁCH=>KHÁCH
+PHÒNG-KHÁCH PHÒNG-KHÁCH# 1	15	2000 1	15@PHÒNG=>PHÒNG	2000@KHÁCH=>KHÁCH
+NHIỆT-ĐỘ NHIỆT-ĐỘ# 1	16	2000 1	16@NHIỆT=>NHIỆT	2000@ĐỘ=>ĐỘ
+CHẾ-ĐỘ CHẾ-ĐỘ# 1	16	2000 1	16@CHẾ=>CHẾ	2000@ĐỘ=>ĐỘ
+VỀ-NHÀ VỀ-NHÀ# 1	17	2000 1	17@VỀ=>VỀ	2000@NHÀ=>NHÀ
+RÈM-CỬA RÈM-CỬA# 1	18	2000 1	18@RÈM=>RÈM	2000@CỬA=>CỬA
+TI-VI TI-VI# 1	19	2000 1	19@TI=>TI	2000@VI=>VI
+PHÒNG-NGỦ PHÒNG-NGỦ# 1	20	2000 1	20@PHÒNG=>PHÒNG	2000@NGỦ=>NGỦ
+ĐI-NGỦ ĐI-NGỦ# 1	20	2000 1	20@ĐI=>ĐI	2000@NGỦ=>NGỦ
+XEM-PHIM XEM-PHIM# 1	21	2000 1	21@XEM=>XEM	2000@PHIM=>PHIM
+TẮT-ĐÈN-PHÒNG TẮT-ĐÈN-PHÒNG# 1	22	23	2000 1	22@TẮT=>TẮT	23@ĐÈN=>ĐÈN	2000@PHÒNG=>PHÒNG
+BẬT-ĐÈN-PHÒNG BẬT-ĐÈN-PHÒNG# 1	22	23	2000 1	22@BẬT=>BẬT	23@ĐÈN=>ĐÈN	2000@PHÒNG=>PHÒNG
+ÂM-LƯỢNG ÂM-LƯỢNG# 1	24	2000 1	24@ÂM=>ÂM	2000@LƯỢNG=>LƯỢNG
+ĐIỀU-HÒA ĐIỀU-HÒA# 1	25	2000 1	25@ĐIỀU=>ĐIỀU	2000@HÒA=>HÒA
+NGHỈ-NGƠI NGHỈ-NGƠI# 1	26	2000 1	26@NGHỈ=>NGHỈ	2000@NGƠI=>NGƠI
+
+6. 所有分词词频
+6. word segmentation frequency
+ĐỘ 2390250
+ĐIỀU 1432229
+CHẾ 1180127
+TẮT 1038737
+VỀ 821862
+LƯỢNG 814284
+BẬT 771165
+ĐÈN 693255
+TIẾP 463050
+NHÀ 452254
+ĐI 438132
+PHÒNG 428725
+NGỦ 353131
+NHIỆT 338704
+VI 332091
+QUẠT 312219
+ÂM 305510
+CẢNH 286282
+HÒA 277943
+HOẠT 226540
+XIN 177922
+KHÁCH 163128
+CHÀO 157718
+NƠI 143089
+CỬA 82478
+TI 76872
+NGHỈ 56051
+XEM 54164
+NUÔI 45870
+KÍCH 24022
+PHIM 13066
+U 9738
+NGỮ 9403
+I 4200
+ƠI 3004
+NGƠI 2746
+NÔ 1092
+ÔI 642
+NÔI 608
+HU 177
+NÍCH 133
+RÈM 71
+HÂY 6
